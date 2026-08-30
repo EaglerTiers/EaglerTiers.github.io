@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EaglerTiers — EaglerCraft PvP Tiers</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#060913;--panel:#080c18;--line:#252c43;--muted:#858ca3;--white:#edf0fb;--gold:#ffd000;--purple:#7c72ff}
+body{min-height:100vh;background:radial-gradient(circle at 50% -15%,#171d34 0,#090d19 38%,#04060d 100%);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+.container{width:96%;max-width:1500px;margin:20px auto}
+.header{display:flex;align-items:center;gap:24px;margin-bottom:18px}
+.logo{width:350px;flex:none}
+.logo h1{font-size:43px;font-weight:900;letter-spacing:-2px;line-height:.9}
+.logo h1 span{color:#ffc400}.logo p{margin-top:9px;color:#858ca3;font-size:14px;letter-spacing:2px}
+.modes{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;flex:1}
+.mode{height:72px;border:1px solid var(--line);border-radius:10px;background:#080b17;color:#aab0c5;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:.18s}
+.mode:hover{border-color:#69718b;color:#fff;transform:translateY(-2px)}
+.mode.active{border-color:#fff;color:#fff;box-shadow:0 0 16px #fff1}
+.mode-icon{height:31px;display:flex;align-items:center;justify-content:center;font-size:25px}
+.mode-icon img{width:29px;height:29px;object-fit:contain;image-rendering:pixelated}
+.mode-name{font-size:11px;font-weight:800;letter-spacing:1px}
+.search-area{display:flex;gap:10px;margin:12px 0 14px}
+.search{height:40px;flex:1;background:#090c18;border:1px solid var(--line);border-radius:8px;color:#fff;padding:0 15px;outline:none;font-size:15px}
+.search:focus{border-color:#66708f}.search::placeholder{color:#71778d}
+.utility{width:42px;height:40px;border-radius:8px;border:1px solid var(--line);background:#0b0e1b;color:#b3bad0;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.table{border:1px solid #20263a;border-radius:6px;overflow:hidden;background:#04070f99}
+.table-header{height:48px;display:grid;grid-template-columns:65px 1fr 170px 650px;align-items:center;padding:0 18px;color:#8c93aa;font-size:12px;letter-spacing:2px;border-bottom:1px solid #20263a}
+.table-header div:last-child{text-align:right}
+.discord-box{margin:16px 14px;min-height:145px;border:1px dashed #46506c;border-radius:9px;background:linear-gradient(90deg,#0c101ee8,#080c18c7);display:flex;align-items:center;justify-content:space-between;padding:25px 35px}
+.discord-left{display:flex;align-items:center;gap:25px}.discord-icon{font-size:65px;color:#5865f2}.discord-title{font-size:28px;font-weight:900;letter-spacing:1px}.discord-title span{color:#ffc400}.discord-description{color:#a5abc0;margin-top:8px;font-size:15px;line-height:1.5}
+.discord-right{text-align:center}.discord-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:315px;height:58px;padding:0 25px;border-radius:10px;border:1px solid #7c84ff;background:linear-gradient(135deg,#5865f2,#454de0);color:#fff;font-size:16px;font-weight:900;letter-spacing:1px;text-decoration:none;box-shadow:0 0 22px #5865f240;transition:.2s}.discord-button:hover{transform:translateY(-2px);box-shadow:0 0 30px #5865f280}.discord-link{color:#7984ff;margin-top:8px;display:block;font-size:14px}
+.rows{padding-bottom:5px}.player-row{min-height:82px;margin:0 14px 9px;border:1px solid #252b40;border-radius:4px;background:#04070fc7;display:grid;grid-template-columns:65px 1fr 170px 650px;align-items:center;padding:8px 18px;transition:.18s}.player-row:hover{border-color:#4b536c;background:#0a0e1a}
+.empty-row{min-height:150px;margin:0 14px 14px;border:1px dashed #30374d;border-radius:7px;background:#060a13aa;display:flex;align-items:center;justify-content:center;text-align:center;color:#72798e}
+.empty-row strong{display:block;color:#aeb4c7;font-size:17px;margin-bottom:7px}.empty-row span{font-size:13px}
+.rank{font-size:32px;font-weight:900;color:#3e87ff}.player-info{display:flex;align-items:center;gap:17px}.avatar{width:45px;height:55px;border-radius:4px;background:linear-gradient(135deg,#171d31,#080b14);border:1px solid #252b42;display:flex;align-items:center;justify-content:center;font-size:27px;color:#60677b}.player-name{font-size:18px;font-weight:bold;color:#777d91}.points{display:flex;align-items:center;gap:7px;color:#aeb4c7;font-size:14px;margin-top:5px}.points-badge{width:19px;height:19px;border-radius:50%;background:#ff3b32;color:#07080d;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900}
+.region{display:flex;justify-content:center}.region-badge{border:1px solid #252e48;border-radius:8px;padding:8px 13px;color:#bda8ff;background:#090c18;font-weight:bold;font-size:13px}
+.tiers{display:flex;justify-content:flex-end;gap:10px}.tier{width:55px;text-align:center}.tier-icon{height:43px;width:55px;border:1px solid #46506a;border-radius:7px 7px 0 0;background:#0b0f1d;display:flex;align-items:center;justify-content:center;font-size:24px;color:#5d6478}.tier-label{height:20px;border:1px solid #625b18;border-top:none;border-radius:0 0 5px 5px;background:#11100a;color:#77744c;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center}
+footer{margin-top:18px;padding:20px 5px 30px;border-top:1px solid #1b2133;display:flex;justify-content:space-between;color:#747b91;font-size:13px}
+@media(max-width:1200px){.header{flex-direction:column;align-items:stretch}.logo{width:auto}.modes{overflow-x:auto;grid-template-columns:repeat(9,120px)}.table{overflow-x:auto}.table-header,.player-row,.empty-row,.discord-box{min-width:1100px}}
+@media(max-width:700px){.container{width:94%}.logo h1{font-size:34px}.discord-box{padding:20px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header class="header">
+  <div class="logo">
+    <h1>EAGLER<span>TIERS</span></h1>
+    <p>EAGLERCRAFT PVP TIERS</p>
+  </div>
+  <nav class="modes" aria-label="PvP game modes">
+    <button class="mode active" data-mode="Overall"><div class="mode-icon">🏆</div><div class="mode-name">OVERALL</div></button>
+    <button class="mode" data-mode="Sword"><div class="mode-icon">⚔️</div><div class="mode-name">SWORD</div></button>
+    <button class="mode" data-mode="SMP"><div class="mode-icon"><img id="shieldTop" alt="Minecraft Shield"></div><div class="mode-name">SMP</div></button>
+    <button class="mode" data-mode="NethPot"><div class="mode-icon">🧪</div><div class="mode-name">NETHPOT</div></button>
+    <button class="mode" data-mode="UHC"><div class="mode-icon">🍎</div><div class="mode-name">UHC</div></button>
+    <button class="mode" data-mode="Crystal"><div class="mode-icon">💠</div><div class="mode-name">CRYSTAL</div></button>
+    <button class="mode" data-mode="Mace"><div class="mode-icon"><img id="maceTop" alt="Minecraft Mace"></div><div class="mode-name">MACE</div></button>
+    <button class="mode" data-mode="SpearMace"><div class="mode-icon">🗡️</div><div class="mode-name">SPEARMACE</div></button>
+    <button class="mode" data-mode="Axe"><div class="mode-icon">🪓</div><div class="mode-name">AXE</div></button>
+  </nav>
+</header>
+
+<div class="search-area">
+  <input id="search" class="search" type="search" placeholder="🔍  Search...">
+  <button class="utility" title="Information">ⓘ</button>
+  <a class="utility" title="Join Discord" target="_blank" rel="noopener" href="https://discord.gg/Tq382JpQB">💬</a>
+  <button class="utility" title="Filter">⚑</button>
+</div>
+
+<div class="table">
+  <div class="table-header">
+    <div>#</div><div>PLAYER</div><div>REGION</div><div>POINTS</div>
+  </div>
+
+  <div class="discord-box">
+    <div class="discord-left">
+      <div class="discord-icon">◉</div>
+      <div>
+        <div class="discord-title">JOIN THE <span>DISCORD</span></div>
+        <div class="discord-description">Join our Discord server to view the leaderboard,<br>profiles, tiers and more!</div>
+      </div>
+    </div>
+    <div class="discord-right">
+      <a class="discord-button" target="_blank" rel="noopener" href="https://discord.gg/Tq382JpQB">💬 &nbsp; JOIN THE DISCORD</a>
+      <span class="discord-link">discord.gg/Tq382JpQB</span>
+    </div>
+  </div>
+
+  <div id="leaderboard" class="rows"></div>
+</div>
+
+<footer>
+  <div>© 2026 EaglerTiers. All rights reserved.</div>
+  <div>Not affiliated with EaglerCraft or Mojang.</div>
+  <div>Built with ❤️ for the EaglerCraft community.</div>
+</footer>
+</div>
+
+<script>
+// These two images are embedded so the GitHub Pages site remains a single index.html file.
+const shieldImage = "data:image/webp;base64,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";
+const maceImage = "data:image/webp;base64,UklGRgQBAABXRUJQVlA4TPgAAAAvn8AnEGegOJKk5IQA9OXyI//gHOJQGkkKg0ZFmRpA0X8zWIpgFEWS1NxJyBkBvPFvCBXzHwCg5a2IWQtngxsgmYxztdH/J9cnfHU84CiyrTp6Fp4FLFwLWMACFrAQC7GAhVjA1SE/Mqs3m4j+T4CtrYv2I0OZ2DkoTgrFuCd2FnYOOhOdIU/sLEzc2DnotGVDmdhZKG7sHBQLnSGvcrs7qLuFzkA3FSsnnbroTBRD3tRZqYvORNFpy4ayxp3OxEmi6LRlQ1njzkyjM1F02rKhrPFgpt31i7ZsKGs8mGnfD2WNBzPt+1FMF3dm2qeDWqXTvh/P/O4fAg==";
+document.getElementById("shieldTop").src = shieldImage;
+document.getElementById("maceTop").src = maceImage;
+
+// Every category starts EMPTY.
+// Later, this array can be replaced by data from your EaglerTiers backend/database.
+const players = {
+  Overall: [],
+  Sword: [],
+  SMP: [],
+  NethPot: [],
+  UHC: [],
+  Crystal: [],
+  Mace: [],
+  SpearMace: [],
+  Axe: []
+};
+
+const modeButtons = document.querySelectorAll(".mode");
+const leaderboard = document.getElementById("leaderboard");
+const search = document.getElementById("search");
+
+function iconFor(mode){
+  const icons = {
+    Overall:"🏆", Sword:"⚔️", SMP:"🛡️", NethPot:"🧪",
+    UHC:"🍎", Crystal:"💠", Mace:"🔨", SpearMace:"🗡️", Axe:"🪓"
+  };
+  return icons[mode] || "•";
+}
+
+function render(mode){
+  const list = players[mode] || [];
+  const query = search.value.trim().toLowerCase();
+  const filtered = list.filter(p => !query || p.name.toLowerCase().includes(query));
+
+  leaderboard.innerHTML = "";
+
+  if(filtered.length === 0){
+    const empty = document.createElement("div");
+    empty.className = "empty-row";
+    empty.innerHTML = `<div><strong>No players have been tested in ${mode} yet.</strong><span>Players will appear here after they complete a ${mode} test and receive a tier.</span></div>`;
+    leaderboard.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach((p, i) => {
+    const row = document.createElement("div");
+    row.className = "player-row";
+    row.innerHTML = `
+      <div class="rank">${i + 1}</div>
+      <div class="player-info">
+        <div class="avatar">👤</div>
+        <div>
+          <div class="player-name">${escapeHtml(p.name)}</div>
+          <div class="points"><span class="points-badge">★</span>${p.points} Points</div>
+        </div>
+      </div>
+      <div class="region"><span class="region-badge">${escapeHtml(p.region)}</span></div>
+      <div class="tiers">
+        <div class="tier"><div class="tier-icon">${iconFor(mode)}</div><div class="tier-label">${escapeHtml(p.tier)}</div></div>
+      </div>`;
+    leaderboard.appendChild(row);
+  });
+}
+
+function escapeHtml(value){
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  }[c]));
+}
+
+modeButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    modeButtons.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    search.value = "";
+    render(btn.dataset.mode);
+  });
+});
+
+search.addEventListener("input", () => {
+  const active = document.querySelector(".mode.active").dataset.mode;
+  render(active);
+});
+
+render("Overall");
+</script>
+</body>
+</html>
